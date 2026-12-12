@@ -1,0 +1,38 @@
+{{ define "comp.user-edit" }}
+
+<section>
+    <article class="container bd-tw">
+        <div class="content columns columns is-vcentered">
+            <div class="column">
+                <h2>Users</h2>
+                <p>Accounts who can access this site.</p>
+            </div>
+            <div class="column is-narrow">
+                <a class="button" href="/users-grid">Back</a>
+            </div>
+        </div>
+        <form hx-put="/comp/user-edit" hx-ext="json-enc" hx-swap="none">
+            <div class="field">
+                <input type="text" name="FirstName" value="{{.Data.FirstName}}" placeholder="First Name"
+                    class="input" />
+                <input type="text" name="LastName" value="{{.Data.FirstName}}" placeholder="Last Name" class="input" />
+                <input type="text" name="Username" value="{{.Data.LastName}}" placeholder="Username" class="input" />
+                <input type="email" name="AccountEmail" value="{{.Data.AccountEmail}}" placeholder="Account Email"
+                    class="input" />
+                <input type="tel" name="AccountPhone" value="{{.Data.AccountPhone}}" placeholder="Account Phone"
+                    class="input" />
+                <input type="text" name="UserGroup" value="{{.Data.UserGroup}}"
+                    placeholder="Don't Change the User Group unless you know what you're doing." class="input"
+                    style="display: none;" />
+                <br></br>
+                <div class="level">
+                    <input type="submit" class="is-primary button" />
+                    <a class="is-secondary button" href="/user-permissions-edit?user-id={{.Data.Id}}">Edit
+                        Permissions</a>
+                </div>
+            </div>
+        </form>
+    </article>
+</section>
+
+{{ end }}

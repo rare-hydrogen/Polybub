@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strconv"
 )
 
 // Status constants
@@ -94,6 +95,17 @@ func InternalServerError(w http.ResponseWriter, req *http.Request, err error) {
 }
 
 // JSENDERS
+
+// Missing Query Param
+func GetQueryParamId(w http.ResponseWriter, req *http.Request, idParam string) (int32, error) {
+	id, _ := strconv.ParseInt(req.URL.Query().Get(idParam), 10, 64)
+	if id == 0 {
+		err := errors.New(idParam + " cannot be 0")
+		return 0, err
+	}
+
+	return int32(id), nil
+}
 
 // Error logs the real error and returns a given error message to the client
 func Error(w http.ResponseWriter, req *http.Request, err error, publicMessage string, statuses ...int) error {

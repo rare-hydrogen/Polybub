@@ -1,0 +1,56 @@
+{{ define "comp.user-permissions-edit" }}
+
+<section>
+    <article class="container bd-tw">
+        <div class="content columns columns is-vcentered">
+            <div class="column">
+                <h2>User Permissions</h2>
+                <p>These are the permissions assigned to the user. The user must logout and
+                    login to apply them.</p>
+            </div>
+            <div class="column is-narrow">
+                <a class="button" href="/users-grid">Back</a>
+            </div>
+        </div>
+        <form hx-post="/comp/user-permissions-edit" hx-ext="json-enc">
+            <div class="field">
+                {{ range $perm := .Data}}
+                <div>
+                    <p class="label">{{ $perm.Name }}</p>
+                    <input type="checkbox" name="{{ $perm.Name }}.IsCreate" {{ if $perm.IsCreate }}checked{{ end }}
+                        class="checkbox" />
+                    create</input>
+                    <input type="checkbox" name="{{ $perm.Name }}.IsRead" {{ if $perm.IsRead}}checked{{ end }}
+                        class="checkbox" />
+                    read</input>
+                    <input type="checkbox" name="{{ $perm.Name }}.IsUpdate" {{ if $perm.IsUpdate}}checked{{ end }}
+                        class="checkbox" />
+                    update</input>
+                    <input type="checkbox" name="{{ $perm.Name }}.IsDelete" {{ if $perm.IsDelete}}checked{{ end }}
+                        class="checkbox" />
+                    delete</input>
+                </div>
+                <br>
+                {{ end }}
+
+                <br></br>
+                <div class="level">
+                    <input type="submit" class="is-primary button" />
+                </div>
+            </div>
+        </form>
+    </article>
+</section>
+<style>
+    /* TODO: This is the only thing that styles the edit page section. Get rid of these */
+    .bd-tw {
+        background-color: var(--bulma-scheme-main-bis);
+        border-radius: var(--bulma-radius-large);
+        flex-shrink: 0;
+        font-size: 1em;
+        padding: 1.25em;
+        text-align: left;
+    }
+</style>
+
+{{ end }}

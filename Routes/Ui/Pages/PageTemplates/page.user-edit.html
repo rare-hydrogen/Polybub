@@ -1,0 +1,11 @@
+{{define "page.user-edit"}}
+{{ template "header" }}
+
+<body>
+  {{ template "wrapper.private" . }}
+  <div hx-get="/comp/user-edit{{.Data}}" hx-swap="outerHTML" hx-target="this" hx-trigger="load">
+  </div>
+</body>
+
+{{ template "footer" }}
+{{end}}

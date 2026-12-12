@@ -14,7 +14,7 @@ func LoginHandler(w http.ResponseWriter, req *http.Request) {
 
 func DashboardHandler(w http.ResponseWriter, req *http.Request) {
 	// Get the user's claims
-	claims, err := OAuth2.GetClaimsFromRequest(w, req)
+	claims, err := OAuth2.GetClaimsFromRequest(req)
 	if err != nil {
 		Jsend.Error(w, req, err, "invalid request", http.StatusUnauthorized)
 		return
@@ -49,4 +49,30 @@ func ValidateMfaHandler(w http.ResponseWriter, req *http.Request) {
 
 func CreateUserHandler(w http.ResponseWriter, req *http.Request) {
 	Wrappers.TemplateHandler(w, req, "page.create-user", nil)
+}
+
+func CreateYourAccountHandler(w http.ResponseWriter, req *http.Request) {
+	Wrappers.TemplateHandler(w, req, "page.create-your-account", nil)
+}
+
+func UsersGridHandler(w http.ResponseWriter, req *http.Request) {
+	Wrappers.TemplateHandler(w, req, "page.users-grid", nil)
+}
+
+func UserEditHandler(w http.ResponseWriter, req *http.Request) {
+	// Pass along the query string
+	q := req.URL.RawQuery
+	if len(q) > 0 {
+		q = "?" + q
+	}
+	Wrappers.TemplateHandler(w, req, "page.user-edit", q)
+}
+
+func UserPermissionsEditHandler(w http.ResponseWriter, req *http.Request) {
+	// Pass along the query string
+	q := req.URL.RawQuery
+	if len(q) > 0 {
+		q = "?" + q
+	}
+	Wrappers.TemplateHandler(w, req, "page.user-permissions-edit", q)
 }

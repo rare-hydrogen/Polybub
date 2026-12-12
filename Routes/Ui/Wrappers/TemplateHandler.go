@@ -59,7 +59,8 @@ func getTemplate(pageName string, data any) (string, error) {
 // Helper to streamline page instantiation
 func TemplateHandler(w http.ResponseWriter, req *http.Request, pageName string, data any) {
 	confirmVerb(w, req)
-	wrappedBody, err := getTemplate(pageName, data)
+	d := GlobalWrapper.WrapData(data, req)
+	wrappedBody, err := getTemplate(pageName, d)
 	if err != nil {
 		Jsend.InternalServerError(w, req, err)
 		return

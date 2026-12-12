@@ -1,0 +1,98 @@
+{{ define "comp.users-grid" }}
+<section>
+  <article class="container bd-tw">
+    <div class="content level">
+      <div class="level-left">
+        <div class="level-item">
+          <div column>
+            <h2>Users</h2>
+            <p>Accounts who can access this site.</p>
+          </div>
+        </div>
+      </div>
+      <div class="level-right">
+        <a class="button is-info" href="/voting-issue-edit">Create Voting Issue</a>
+      </div>
+    </div>
+    <div class="content">
+      <table class="table responsive-table">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Created By</th>
+            <th>Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range .Data }}
+          <tr>
+            <td data-label="Id">{{.Id}}</td>
+            <td data-label="Name" class="is-truncated">{{.FirstName}} {{.LastName}}</td>
+            <td data-label="Created By">{{.CreatedBy}}</td>
+            <td data-label="Edit">
+              <a class="button" href="/user-edit?id={{.Id}}">Edit</a>
+            </td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+      <div>
+        <!--template "comp.pagination-control" .Data.Total-->
+      </div>
+  </article>
+  </div>
+  <style>
+    .bd-tw {
+      background-color: var(--bulma-scheme-main-bis);
+      border-radius: var(--bulma-radius-large);
+      flex-shrink: 0;
+      font-size: 1em;
+      padding: 1.25em;
+      text-align: left;
+    }
+
+    .responsive-table {
+      width: 100%
+    }
+
+    @media screen and (min-width: 768px) {
+      .is-truncated {
+        max-width: 20ch;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+
+      .responsive-table thead {
+        display: none;
+      }
+
+      .responsive-table tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid #ddd;
+        padding: 0.75rem;
+      }
+
+      .responsive-table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0;
+      }
+
+      .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+      }
+
+      .is-truncated {
+        text-align: right !important;
+      }
+    }
+  </style>
+</section>
+{{ end }}

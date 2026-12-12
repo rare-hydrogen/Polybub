@@ -1,0 +1,11 @@
+{{define "page.create-your-account"}}
+{{ template "header" }}
+
+<body>
+  {{ template "wrapper.private" . }}
+  <div hx-get="/comp/create-user" hx-swap="outerHTML" hx-target="this" hx-trigger="load">
+  </div>
+</body>
+
+{{ template "footer" }}
+{{end}}

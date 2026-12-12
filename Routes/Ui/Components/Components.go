@@ -13,4 +13,7 @@ func AddComponentRoutes(mux *http.ServeMux) {
 	OAuth2.JwtPermit(mux, "/comp/validate-mfa", ComponentHandlers.ValidateMfaHandler, Permissions.MFA_CODE_R, nil)
 	OAuth2.JwtPermit(mux, "/comp/foobar", ComponentHandlers.FooBarHandler, Permissions.FOOBARS_CRUD, nil)
 	OAuth2.JwtPermit(mux, "/comp/create-user", ComponentHandlers.CreateUserHandler, Permissions.USERS_CRUD, nil)
+	OAuth2.JwtPermit(mux, "/comp/users-grid", ComponentHandlers.UsersGridHandler, Permissions.USERS_CRUD, nil)
+	OAuth2.JwtPermit(mux, "/comp/user-edit", ComponentHandlers.UserEditHandler, Permissions.USERS_CRUD, nil)
+	OAuth2.JwtPermit(mux, "/comp/user-permissions-edit", ComponentHandlers.UserPermissionsEditHandler, Permissions.USER_PERMISSIONS_CRUD, nil)
 }

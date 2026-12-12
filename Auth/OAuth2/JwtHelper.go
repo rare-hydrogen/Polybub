@@ -52,7 +52,7 @@ func GetClaimsFromTokenString(tokenString string) (Claims, error) {
 	return c, nil
 }
 
-func GetClaimsFromRequest(w http.ResponseWriter, req *http.Request) (Claims, error) {
+func GetClaimsFromRequest(req *http.Request) (Claims, error) {
 	tokenString, err := GetTokenStringFromHeader(req)
 	if err != nil {
 		return Claims{}, err
