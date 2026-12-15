@@ -2,6 +2,7 @@ package Services
 
 import (
 	"Polybub/Data"
+	"Polybub/Data/Callbacks"
 	"Polybub/Data/Models"
 	"Polybub/Utilities/Smtp"
 	"context"
@@ -23,13 +24,29 @@ func AddResetKeyThenDeleteOthers(ctx context.Context, userId int32, givenEmail s
 		return err
 	}
 
+	// Get all other passwords
+	invalid := []Models.UserPasswordReset{}
 	err = db.Model(&Models.UserPasswordReset{}).
 		Where("user_id = ?", userId).
-		Where("reset_key IS NOT ?", data.ResetKey).
-		Delete(&Models.UserPasswordReset{}).
+		Where("reset_key != ?", data.ResetKey).
+		Find(&invalid).
 		Error
 	if err != nil {
 		return err
+	}
+
+	if len(invalid) != 0 {
+		// Delete all other passwords
+		for i := 0; i < len(invalid); i++ {
+			Callbacks.AddSystemAuditFields(Callbacks.DELETE, &invalid[i].AuditFields)
+		}
+		err = db.Model(&Models.UserPasswordReset{}).
+			Save(invalid).
+			Delete(invalid). // TODO order is wrong for some reason, probably the save
+			Error
+		if err != nil {
+			return err
+		}
 	}
 
 	_, err = Smtp.SendgridEmail(data.UserId, data.ResetKey, givenEmail)
