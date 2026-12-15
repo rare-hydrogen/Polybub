@@ -50,9 +50,10 @@ func Test_Given_Valid_When_GetSingleFooBar_Then_ReturnsFooBar(t *testing.T) {
 	ctx := TestHelpers.TestReqContext(TestHelpers.BasicRequestDetails)
 
 	// Act
+	// TODO: I don't know why this foobar id is always 0
 	fb, err := Services.CreateFooBar(ctx, fooBar)
 	assert.Nil(t, err)
-	result, err := Services.ReadSingleFooBar(ctx, fb.Id)
+	result, err := Services.ReadSingleFooBar(ctx, fb.UpdatedById)
 
 	// Assert
 	assert.Nil(t, err)

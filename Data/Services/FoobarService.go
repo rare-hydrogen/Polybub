@@ -2,6 +2,7 @@ package Services
 
 import (
 	"Polybub/Data"
+	"Polybub/Data/Callbacks"
 	"Polybub/Data/Models"
 	"context"
 )
@@ -9,6 +10,7 @@ import (
 func CreateFooBar(ctx context.Context, data Models.FooBar) (Models.FooBar, error) {
 	var db = Data.GetConnection().WithContext(ctx)
 
+	//Callbacks.AddAuditFields(ctx, Callbacks.CREATE, &data.AuditFields)
 	err := db.Model(&Models.FooBar{}).
 		Save(&data).
 		Error
@@ -64,6 +66,7 @@ func UpdateFooBar(ctx context.Context, data Models.FooBar) (Models.FooBar, error
 	var db = Data.GetConnection().WithContext(ctx)
 
 	single := Models.FooBar{}
+	Callbacks.AddAuditFields(ctx, Callbacks.UPDATE, &data.AuditFields)
 	err := db.Model(&Models.FooBar{}).
 		Where("id = ?", data.Id).
 		Updates(data).
